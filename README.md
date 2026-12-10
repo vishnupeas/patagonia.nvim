@@ -8,10 +8,9 @@ A soft purple colorscheme for Neovim, in two variants:
 It switches between them automatically with your terminal's light or dark mode. Matching
 [Ghostty](https://ghostty.org) themes are included.
 
-<!-- Screenshots: replace with real ones -->
 | dawn | dusk |
 |---|---|
-| ![dawn](https://placehold.co/600x400?text=dawn) | ![dusk](https://placehold.co/600x400?text=dusk) |
+| ![dawn](assets/dawn.png) | ![dusk](assets/dusk.png) |
 
 ## Features
 
