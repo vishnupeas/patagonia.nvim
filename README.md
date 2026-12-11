@@ -5,8 +5,7 @@ A soft purple colorscheme for Neovim, in two variants:
 - **dawn**: light, on a lavender page with a pale gold gutter
 - **dusk**: dark, on deep purple with gold accents
 
-It switches between them automatically with your terminal's light or dark mode. Matching
-[Ghostty](https://ghostty.org) themes are included.
+It switches between them automatically with your terminal's light or dark mode.
 
 | dawn | dusk |
 |---|---|
@@ -112,16 +111,12 @@ role to recolour that kind of code, for example `colors.keyword = colors.magenta
 
 ## Extras
 
-### Ghostty
+[`extras`](extras) has the background images used in the screenshots, one
+for dawn and one for dusk. For how to set them up in [Ghostty](https://ghostty.org), see
+my config in [vishnupeas/config](https://github.com/vishnupeas/config/tree/master/macOS/ghostty).
 
-[`extras/ghostty`](extras/ghostty) has `patagonia` (dark) and `patagonia-dawn` (light).
-Copy them into `~/.config/ghostty/themes/`, then in your Ghostty config:
-
-```
-theme = light:patagonia-dawn,dark:patagonia
-```
-
-Ghostty then follows your system appearance, and Neovim follows Ghostty.
+The background artwork is from *Ori and the Will of the Wisps* by Moon Studios and is not
+covered by the MIT license.
 
 ## Credits
 
