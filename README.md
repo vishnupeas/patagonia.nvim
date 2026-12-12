@@ -1,26 +1,31 @@
+<div align="center">
+
 # patagonia.nvim
 
-A soft purple colorscheme for Neovim, in two variants:
+[![Neovim 0.9+](https://img.shields.io/badge/Neovim-0.9%2B-ab98f5?style=for-the-badge&logo=neovim&logoColor=e5dff1&labelColor=2f1552)](https://neovim.io)
+[![Lua](https://img.shields.io/badge/Made_with-Lua-78ddf7?style=for-the-badge&logo=lua&logoColor=e5dff1&labelColor=2f1552)](lua/patagonia)
+[![MIT License](https://img.shields.io/badge/License-MIT-fdd194?style=for-the-badge&labelColor=2f1552)](LICENSE)
 
-- **dawn**: light, on a lavender page with a pale gold gutter
-- **dusk**: dark, on deep purple with gold accents
+A purple Neovim colorscheme with gold accents, in a light and a dark variant.
 
-It switches between them automatically with your terminal's light or dark mode.
+<br>
 
-| dawn | dusk |
-|---|---|
-| ![dawn](assets/dawn.png) | ![dusk](assets/dusk.png) |
+[![dawn and dusk](assets/stack.webp)](assets)
+
+**dawn** *(back)* · **dusk** *(front)*
+
+</div>
 
 ## Features
 
-- Light and dark variants that colour code the same way: violet keywords, purple
-  functions, teal types, raspberry strings, orange constants, blue properties
+- Light and dark variants with the same syntax colours
+- Switches with `background` automatically
 - Treesitter, LSP semantic tokens and diagnostics
-- Plugin support: Telescope, Neo-tree, nvim-cmp, Gitsigns, which-key, lazy.nvim,
-  Mason, alpha-nvim, Fugitive, Copilot
-- A matching [lualine](https://github.com/nvim-lualine/lualine.nvim) theme
+- Plugins: Telescope, Neo-tree, nvim-cmp, Gitsigns, which-key, lazy.nvim, Mason,
+  alpha-nvim, Fugitive, Copilot
+- Matching [lualine](https://github.com/nvim-lualine/lualine.nvim) theme
 - Optional transparent background
-- Colours and highlights you can override from your config
+- Overridable colours and highlights
 
 Requires Neovim 0.9 or newer with `termguicolors` (on by default in 0.10+ when your
 terminal supports it).
