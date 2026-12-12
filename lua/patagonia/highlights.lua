@@ -162,6 +162,34 @@ function M.highlights(c)
 		["@diff.minus"] = { fg = c.error },
 		["@diff.delta"] = { fg = c.copper },
 
+		-- LSP semantic tokens -------------------------------------------------
+		-- These sit on top of Treesitter, so most link back to the matching
+		-- Treesitter group to keep both in step. Variables and comments are
+		-- cleared so Treesitter's finer captures (builtins, doc tags) show through.
+		["@lsp.type.namespace"] = { link = "@module" },
+		["@lsp.type.type"] = { link = "@type" },
+		["@lsp.type.class"] = { link = "@type" },
+		["@lsp.type.enum"] = { link = "@type" },
+		["@lsp.type.interface"] = { link = "@type" },
+		["@lsp.type.struct"] = { link = "@type" },
+		["@lsp.type.typeParameter"] = { link = "@type.definition" },
+		["@lsp.type.parameter"] = { link = "@variable.parameter" },
+		["@lsp.type.variable"] = {},
+		["@lsp.type.property"] = { link = "@property" },
+		["@lsp.type.enumMember"] = { link = "Constant" },
+		["@lsp.type.function"] = { link = "Function" },
+		["@lsp.type.method"] = { link = "Function" },
+		["@lsp.type.macro"] = { link = "Macro" },
+		["@lsp.type.decorator"] = { link = "Macro" },
+		["@lsp.type.keyword"] = { link = "@keyword" },
+		["@lsp.type.comment"] = {},
+		["@lsp.mod.deprecated"] = { strikethrough = true },
+		["@lsp.typemod.function.defaultLibrary"] = { link = "@function.builtin" },
+		["@lsp.typemod.method.defaultLibrary"] = { link = "@function.builtin" },
+		["@lsp.typemod.variable.defaultLibrary"] = { link = "@variable.builtin" },
+		["@lsp.typemod.type.defaultLibrary"] = { link = "@type.builtin" },
+		["@lsp.typemod.class.defaultLibrary"] = { link = "@type.builtin" },
+
 		-- Diagnostics & LSP -------------------------------------------------
 		DiagnosticError = { fg = c.error },
 		DiagnosticWarn = { fg = c.copper },
