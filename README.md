@@ -10,7 +10,7 @@ A purple Neovim colorscheme with gold accents, in a light and a dark variant.
 
 <br>
 
-[![dawn and dusk](assets/stack.webp)](assets)
+[![dawn and dusk](assets/stack.webp)](assets/stack.webp)
 
 **dawn** *(back)* · **dusk** *(front)*
 
