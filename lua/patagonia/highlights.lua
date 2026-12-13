@@ -1,8 +1,12 @@
 -- Highlight groups for Patagonia. Colours come from palette.lua (via
 -- require("patagonia").colors()); this file only maps them onto groups.
 -- Groups Neovim already links to the right place by default are left out.
----@param c table colours
+
+---@alias patagonia.Highlights table<string, vim.api.keyset.highlight>
+
+---@param c patagonia.Colors
 ---@param opts patagonia.Config
+---@return patagonia.Highlights
 return function(c, opts)
 	local page = opts.transparent and "NONE" or c.bg
 

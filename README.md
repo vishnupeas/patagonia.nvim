@@ -28,7 +28,8 @@ A purple Neovim colorscheme with gold accents, in a light and a dark variant.
 - Overridable colours and highlights
 
 Requires Neovim 0.10 or newer with `termguicolors` (on by default when your terminal
-supports it). Run `:checkhealth patagonia` to check both.
+supports it). Run `:checkhealth patagonia` to check both, and `:help patagonia` for
+the full documentation.
 
 ## Install
 

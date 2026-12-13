@@ -1,0 +1,228 @@
+*patagonia.txt*       A purple colorscheme with gold accents, in dawn and dusk
+
+==============================================================================
+CONTENTS                                                  *patagonia-contents*
+
+  1. Introduction ............................... |patagonia-introduction|
+  2. Requirements ............................... |patagonia-requirements|
+  3. Usage ...................................... |patagonia-usage|
+  4. Configuration .............................. |patagonia-configuration|
+  5. Colours .................................... |patagonia-colors|
+  6. Lualine .................................... |patagonia-lualine|
+  7. Lua API .................................... |patagonia-api|
+  8. Health ..................................... |patagonia-health|
+
+==============================================================================
+1. INTRODUCTION                               *patagonia* *patagonia.nvim*
+                                                      *patagonia-introduction*
+
+Patagonia is a purple colorscheme with gold accents. It comes in two variants
+that colour code the same way:
+
+  dawn   light
+  dusk   dark
+
+It covers Treesitter, LSP semantic tokens, diagnostics and these plugins:
+Telescope, Neo-tree, nvim-cmp, Gitsigns, which-key, lazy.nvim, Mason,
+alpha-nvim, Fugitive and Copilot. It also ships a lualine theme.
+
+==============================================================================
+2. REQUIREMENTS                                       *patagonia-requirements*
+
+- Neovim 0.10 or newer.
+- 'termguicolors' on. Neovim turns it on by itself when the terminal supports
+  true colour.
+
+Run |:checkhealth| patagonia to check both. See |patagonia-health|.
+
+==============================================================================
+3. USAGE                                                     *patagonia-usage*
+
+                                                     *patagonia-colorschemes*
+:colorscheme patagonia        Dawn when 'background' is "light", dusk when
+                              it is "dark". Changing 'background' later
+                              switches the variant, so it follows a terminal
+                              that reports its own background.
+
+:colorscheme patagonia-dawn   Always dawn. Sets 'background' to "light".
+
+:colorscheme patagonia-dusk   Always dusk. Sets 'background' to "dark".
+
+With a fixed variant, changing 'background' afterwards keeps the variant's
+colours.
+
+==============================================================================
+4. CONFIGURATION                                     *patagonia-configuration*
+
+Call |patagonia.setup()| before |:colorscheme|. Calling `setup()` again after
+the colorscheme is loaded changes nothing until the next `:colorscheme`.
+
+These are the defaults: >lua
+
+    require("patagonia").setup({
+      transparent = false,
+      terminal_colors = true,
+      on_colors = nil,
+      on_highlights = nil,
+    })
+<
+                                                       *patagonia.transparent*
+transparent ~
+    boolean, default `false`
+    Leave the editor background unset, so the terminal's background (and any
+    background image) shows through. Floating windows, the gutter, the cursor
+    line and the status line stay solid.
+
+                                                   *patagonia.terminal_colors*
+terminal_colors ~
+    boolean, default `true`
+    Set the 16 colours used by |:terminal| (`g:terminal_color_0` to
+    `g:terminal_color_15`, see |terminal-config|).
+
+                                                         *patagonia.on_colors*
+on_colors ~
+    `fun(colors: patagonia.Colors)`, default `nil`
+    Change colours before the highlight groups are built. Edit the table in
+    place; the return value is ignored. `colors.name` is "dawn" or "dusk", so
+    one function can treat the variants differently. See |patagonia-colors|.
+
+                                                     *patagonia.on_highlights*
+on_highlights ~
+    `fun(highlights: patagonia.Highlights, colors: patagonia.Colors)`,
+    default `nil`
+    Change or add highlight groups before they are applied. `highlights` maps
+    group names to the tables |nvim_set_hl()| takes. Edit it in place; the
+    return value is ignored.
+
+Example: >lua
+
+    require("patagonia").setup({
+      transparent = true,
+      on_colors = function(colors)
+        if colors.name == "dawn" then
+          colors.gutter = "#f7d48c" -- a stronger gold gutter in dawn
+        end
+        colors.keyword = colors.magenta -- recolour keywords only
+      end,
+      on_highlights = function(hl, c)
+        hl.Comment = { fg = c.grey } -- comments without italics
+        hl.MyPluginTitle = { fg = c.accent, bold = true }
+      end,
+    })
+<
+==============================================================================
+5. COLOURS                                                  *patagonia-colors*
+
+The colours `on_colors` and `on_highlights` receive. Each is a "#rrggbb"
+string, apart from `name` and `terminal`. For their values, see
+`lua/patagonia/palette.lua`.
+
+General ~
+  name          "dawn" or "dusk"
+  bg            editor background
+  fg            editor foreground
+  ink           dark text on light highlights (search, gold labels)
+  subtle        cursor column, colour column, inlay hints
+  float         floating windows
+  border        float borders
+  selection     visual selection
+  gutter        line numbers, sign column, window separators
+  cursor_nr     current line number
+  cursorline    cursor line
+  pick          selected item in lists, folds
+  badge         status bar mode label in normal mode
+  grey          comments
+  dim           dimmed text
+  line_nr       line numbers
+  grey_light    completion menu, tab line
+  status        status bar background
+  status_alt    status bar inner section
+  status_fg     status bar text
+
+Accents ~
+  copper  blue  violet  raspberry  magenta  purple  teal  gold  error
+
+Backgrounds ~
+  lilac         added lines, tags
+  rose          deleted lines
+  error_bg      text on the `Error` group
+  diff_change   changed lines
+  diff_text     changed text within a line
+  reference     LSP "same symbol" highlight
+  error_tint    background behind error diagnostics
+  warn_tint     same, for warnings
+  info_tint     same, for info
+  hint_tint     same, for hints
+
+Terminal ~
+  terminal      list of the 16 |:terminal| colours, 0 to 15
+
+                                                       *patagonia-roles*
+Roles ~
+Syntax and UI highlights read their colour from a role, not from an accent
+directly. A role takes its accent's colour after `on_colors` runs, so
+recolouring `violet` also recolours keywords. Set a role to recolour just
+that kind of code.
+
+  Role       Default     Used for
+  keyword    violet      keywords, statements
+  fn         purple      function and method names
+  type       teal        types, classes, constructors
+  number     copper      numbers
+  constant   copper      constants, booleans, `nil`
+  string     raspberry   strings
+  property   blue        properties, fields, identifiers
+  special    magenta     escapes, regexes, special punctuation
+  heading    blue        Markdown headings
+  accent     blue        UI: matches, prompts, headers, the cursor
+
+==============================================================================
+6. LUALINE                                                 *patagonia-lualine*
+
+With `theme = "auto"`, lualine picks up the Patagonia theme on its own. To
+set it explicitly: >lua
+
+    require("lualine").setup({ options = { theme = "patagonia" } })
+<
+The themes "patagonia", "patagonia-dawn" and "patagonia-dusk" are the same:
+all of them use the colours of the variant in use, after `on_colors`.
+
+==============================================================================
+7. LUA API                                                     *patagonia-api*
+
+patagonia.setup({opts})                                    *patagonia.setup()*
+    Set the options. See |patagonia-configuration|. Options not given take
+    their defaults, not their earlier values.
+
+    Parameters: ~
+      • {opts}  (`patagonia.Config?`)
+
+patagonia.load({variant})                                   *patagonia.load()*
+    Apply the colorscheme. The |:colorscheme| commands call this.
+
+    Parameters: ~
+      • {variant}  (`"dawn"|"dusk"?`) Fixed variant. `nil` follows
+                   'background'. Anything else is an error.
+
+patagonia.colors({variant})                               *patagonia.colors()*
+    Get the colours of a variant, after `on_colors`, with the roles filled
+    in. Returns a fresh copy each time, so changing it affects nothing else.
+    Use it to colour your own highlights or plugins: >lua
+
+        local c = require("patagonia").colors()
+        vim.api.nvim_set_hl(0, "MyGroup", { fg = c.accent })
+<
+    Parameters: ~
+      • {variant}  (`"dawn"|"dusk"?`) Defaults to the variant in use.
+                   Anything else is an error.
+
+    Return: ~
+      (`patagonia.Colors`) See |patagonia-colors|.
+
+==============================================================================
+8. HEALTH                                                   *patagonia-health*
+
+`:checkhealth patagonia` checks that Neovim is 0.10 or newer and that
+'termguicolors' is on.
+
+ vim:tw=78:ts=8:noet:ft=help:norl:

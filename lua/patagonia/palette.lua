@@ -2,6 +2,60 @@
 -- Every highlight group and the lualine theme read their colours from here. Users can
 -- change any of them with `on_colors` in setup().
 
+---@alias patagonia.Variant "dawn"|"dusk"
+
+---@class patagonia.Colors
+---@field name patagonia.Variant
+---@field bg string editor background
+---@field fg string editor foreground
+---@field ink string dark text on light highlights (search, gold labels)
+---@field subtle string cursor column, colour column
+---@field float string floating windows
+---@field border string
+---@field selection string
+---@field gutter string line numbers, sign column
+---@field cursor_nr string current line number
+---@field cursorline string
+---@field pick string selected item in lists, folds
+---@field badge string status bar mode label in normal mode
+---@field grey string comments
+---@field dim string dimmed text
+---@field line_nr string
+---@field grey_light string completion menu, tab line
+---@field status string status bar
+---@field status_alt string
+---@field status_fg string
+---@field copper string
+---@field blue string
+---@field violet string
+---@field raspberry string
+---@field magenta string
+---@field purple string
+---@field teal string
+---@field error string
+---@field gold string search matches
+---@field lilac string added lines, tag background
+---@field rose string deleted lines
+---@field error_bg string
+---@field diff_change string
+---@field diff_text string
+---@field reference string LSP "same symbol" highlight
+---@field error_tint string background behind error diagnostics
+---@field warn_tint string
+---@field info_tint string
+---@field hint_tint string
+---@field terminal string[] :terminal colours 0-15
+---@field keyword string syntax role (default: violet)
+---@field fn string syntax role (default: purple)
+---@field type string syntax role (default: teal)
+---@field number string syntax role (default: copper)
+---@field property string syntax role (default: blue)
+---@field constant string syntax role (default: copper)
+---@field string string syntax role (default: raspberry)
+---@field special string syntax role (default: magenta)
+---@field heading string syntax role (default: blue)
+---@field accent string UI role: matches, prompts, headers (default: blue)
+
 -- Dawn (light): Patagonia Dawn ----------------------------------------------------
 local dawn = {
 	name = "dawn",
@@ -129,8 +183,9 @@ local roles = {
 local M = {}
 
 --- A fresh copy of a variant's colours, changed by `on_colors`, with roles filled in.
----@param variant "dawn"|"dusk"
----@param on_colors? fun(colors: table)
+---@param variant patagonia.Variant
+---@param on_colors? fun(colors: patagonia.Colors)
+---@return patagonia.Colors
 function M.get(variant, on_colors)
 	local p = vim.deepcopy(variant == "dusk" and dusk or dawn)
 	if on_colors then
