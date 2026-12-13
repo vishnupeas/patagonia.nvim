@@ -1,20 +1,19 @@
 -- Highlight groups for Patagonia. Colours come from palette.lua (via
 -- require("patagonia").colors()); this file only maps them onto groups.
-local M = {}
-
-function M.highlights(c)
-	local page = c.transparent and "NONE" or c.bg
+-- Groups Neovim already links to the right place by default are left out.
+---@param c table colours
+---@param opts patagonia.Config
+return function(c, opts)
+	local page = opts.transparent and "NONE" or c.bg
 
 	return {
 		-- Editor ------------------------------------------------------------
 		Normal = { fg = c.fg, bg = page },
-		NormalNC = { link = "Normal" },
 		NormalFloat = { fg = c.fg, bg = c.float },
 		FloatBorder = { fg = c.border, bg = c.float },
 		FloatTitle = { fg = c.fg, bg = c.float, bold = true },
 		Cursor = { fg = c.bg, bg = c.accent },
 		lCursor = { link = "Cursor" },
-		CursorIM = { link = "Cursor" },
 		TermCursor = { link = "Cursor" },
 		CursorLine = { bg = c.cursorline },
 		CursorColumn = { bg = c.subtle },
@@ -25,7 +24,6 @@ function M.highlights(c)
 		FoldColumn = { fg = c.fg, bg = c.gutter },
 		Folded = { fg = c.fg, bg = c.pick, italic = true },
 		WinSeparator = { fg = c.gutter, bg = c.gutter },
-		VertSplit = { link = "WinSeparator" },
 		StatusLine = { fg = c.status_fg, bg = c.status, italic = true },
 		StatusLineNC = { fg = c.fg, bg = c.border, bold = true, italic = true },
 		TabLine = { fg = c.fg, bg = c.grey_light },
@@ -42,19 +40,19 @@ function M.highlights(c)
 		PmenuThumb = { bg = c.border },
 		PmenuExtra = { fg = c.grey, bg = c.grey_light },
 		PmenuKind = { fg = c.fn, bg = c.grey_light },
+		PmenuMatch = { fg = c.accent, bold = true },
+		PmenuMatchSel = { fg = c.accent, bold = true },
 		Search = { fg = c.ink, bg = c.gold },
 		IncSearch = { fg = c.bg, bg = c.fg },
 		CurSearch = { link = "IncSearch" },
 		Substitute = { fg = c.bg, bg = c.error },
 		MatchParen = { fg = c.ink, bg = c.gold, underline = true },
 		Visual = { bg = c.selection },
-		VisualNOS = { link = "Visual" },
 		NonText = { fg = c.border },
 		EndOfBuffer = { fg = c.grey_light },
 		Whitespace = { fg = c.grey_light },
 		SpecialKey = { fg = c.dim },
 		Conceal = { fg = c.grey },
-		MsgArea = { fg = c.fg },
 		MoreMsg = { fg = c.violet, bold = true },
 		ModeMsg = { fg = c.fg, bold = true },
 		Question = { fg = c.fg, bold = true },
@@ -75,22 +73,19 @@ function M.highlights(c)
 		SpellLocal = { undercurl = true, sp = c.blue },
 		SpellRare = { undercurl = true, sp = c.magenta },
 
-		-- Syntax (Silent's structure; no backgrounds, so the cursor line shows through)
+		-- Syntax (Silent's structure; no backgrounds except on tags, errors and todos,
+		-- so the cursor line shows through)
 		Comment = { fg = c.grey, italic = true },
 		Constant = { fg = c.constant, bold = true },
 		String = { fg = c.string, italic = true },
 		Character = { fg = c.special },
 		Number = { fg = c.number },
-		Boolean = { fg = c.number },
-		Float = { fg = c.property, bg = c.lilac },
+		Boolean = { fg = c.constant },
 		Identifier = { fg = c.property },
 		Function = { fg = c.fn },
 		Statement = { fg = c.keyword },
-		Conditional = { fg = c.keyword },
 		Repeat = { fg = c.keyword, bold = true },
-		Label = { fg = c.keyword },
 		Operator = { fg = c.property },
-		Keyword = { fg = c.keyword },
 		Exception = { fg = c.keyword, bold = true },
 		PreProc = { fg = c.fg, bold = true },
 		Include = { fg = c.keyword },
@@ -99,14 +94,11 @@ function M.highlights(c)
 		PreCondit = { fg = c.property, bold = true },
 		Type = { fg = c.type },
 		StorageClass = { fg = c.keyword },
-		Structure = { fg = c.type },
 		Typedef = { fg = c.type, bold = true },
 		Special = { fg = c.fg },
 		SpecialChar = { fg = c.fg, bold = true },
 		Tag = { fg = c.property, bg = c.lilac },
 		Delimiter = { fg = c.fg },
-		SpecialComment = { link = "Special" },
-		Debug = { link = "Special" },
 		Underlined = { fg = c.blue, underline = true },
 		Ignore = { fg = c.bg },
 		Error = { fg = c.error_bg, bg = c.error },
@@ -126,16 +118,6 @@ function M.highlights(c)
 		["@function.builtin"] = { fg = c.fn, bold = true },
 		["@constructor"] = { fg = c.type },
 		["@keyword"] = { fg = c.keyword },
-		["@keyword.modifier"] = { fg = c.keyword },
-		["@keyword.type"] = { fg = c.keyword },
-		["@keyword.function"] = { fg = c.keyword },
-		["@keyword.operator"] = { fg = c.keyword },
-		["@keyword.conditional"] = { fg = c.keyword },
-		["@keyword.repeat"] = { fg = c.keyword },
-		["@keyword.coroutine"] = { fg = c.keyword },
-		["@keyword.directive"] = { fg = c.keyword },
-		["@keyword.return"] = { fg = c.keyword },
-		["@keyword.import"] = { link = "Include" },
 		["@keyword.exception"] = { link = "Exception" },
 		["@type"] = { fg = c.type },
 		["@type.builtin"] = { fg = c.type, italic = true },
@@ -154,36 +136,17 @@ function M.highlights(c)
 		["@markup.raw"] = { fg = c.constant },
 		["@markup.list"] = { fg = c.keyword },
 		["@markup.quote"] = { fg = c.grey, italic = true },
-		["@comment.todo"] = { link = "Todo" },
 		["@comment.error"] = { fg = c.bg, bg = c.error, bold = true },
 		["@comment.warning"] = { fg = c.bg, bg = c.copper, bold = true },
 		["@comment.note"] = { fg = c.bg, bg = c.blue, bold = true },
-		["@diff.plus"] = { fg = c.violet },
-		["@diff.minus"] = { fg = c.error },
-		["@diff.delta"] = { fg = c.copper },
 
 		-- LSP semantic tokens -------------------------------------------------
-		-- These sit on top of Treesitter, so most link back to the matching
-		-- Treesitter group to keep both in step. Variables and comments are
-		-- cleared so Treesitter's finer captures (builtins, doc tags) show through.
-		["@lsp.type.namespace"] = { link = "@module" },
-		["@lsp.type.type"] = { link = "@type" },
-		["@lsp.type.class"] = { link = "@type" },
-		["@lsp.type.enum"] = { link = "@type" },
-		["@lsp.type.interface"] = { link = "@type" },
-		["@lsp.type.struct"] = { link = "@type" },
-		["@lsp.type.typeParameter"] = { link = "@type.definition" },
-		["@lsp.type.parameter"] = { link = "@variable.parameter" },
+		-- Neovim links these to the matching Treesitter groups already; only the
+		-- exceptions are here. Variables and comments are cleared so Treesitter's
+		-- finer captures (builtins, doc tags) show through.
 		["@lsp.type.variable"] = {},
-		["@lsp.type.property"] = { link = "@property" },
-		["@lsp.type.enumMember"] = { link = "Constant" },
-		["@lsp.type.function"] = { link = "Function" },
-		["@lsp.type.method"] = { link = "Function" },
-		["@lsp.type.macro"] = { link = "Macro" },
-		["@lsp.type.decorator"] = { link = "Macro" },
-		["@lsp.type.keyword"] = { link = "@keyword" },
 		["@lsp.type.comment"] = {},
-		["@lsp.mod.deprecated"] = { strikethrough = true },
+		["@lsp.type.macro"] = { link = "Macro" },
 		["@lsp.typemod.function.defaultLibrary"] = { link = "@function.builtin" },
 		["@lsp.typemod.method.defaultLibrary"] = { link = "@function.builtin" },
 		["@lsp.typemod.variable.defaultLibrary"] = { link = "@variable.builtin" },
@@ -210,7 +173,6 @@ function M.highlights(c)
 		DiagnosticSignHint = { fg = c.violet, bg = c.gutter },
 		DiagnosticDeprecated = { strikethrough = true },
 		LspReferenceText = { bg = c.reference },
-		LspReferenceRead = { bg = c.reference },
 		LspReferenceWrite = { bg = c.reference, bold = true },
 		LspInlayHint = { fg = c.grey, bg = c.subtle, italic = true },
 		LspSignatureActiveParameter = { bg = c.pick, bold = true },
@@ -312,11 +274,3 @@ function M.highlights(c)
 		CopilotAnnotation = { fg = c.grey, italic = true },
 	}
 end
-
-function M.terminal(c)
-	for i, color in ipairs(c.terminal) do
-		vim.g["terminal_color_" .. (i - 1)] = color
-	end
-end
-
-return M

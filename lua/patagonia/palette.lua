@@ -1,9 +1,10 @@
--- Patagonia colours: dawn (light) and dusk (dark), matching the Patagonia Ghostty
--- themes in extras/ghostty. Every highlight group and the lualine theme read their
--- colours from here. Users can change any of them with `on_colors` in setup().
+-- Patagonia colours: dawn (light) and dusk (dark), from the Patagonia Ghostty themes.
+-- Every highlight group and the lualine theme read their colours from here. Users can
+-- change any of them with `on_colors` in setup().
 
 -- Dawn (light): Patagonia Dawn ----------------------------------------------------
 local dawn = {
+	name = "dawn",
 	bg = "#f5f0fc", -- Patagonia Dawn background
 	fg = "#2f1552", -- Patagonia Dawn foreground
 	ink = "#2f1552", -- dark text on light highlights (search, gold labels)
@@ -19,7 +20,8 @@ local dawn = {
 	badge = "#fbeacf", -- status bar mode label in normal mode
 
 	grey = "#7a6ca6", -- comments
-	dim = "#8a7cb0", -- line numbers, dimmed text (Patagonia colour 8)
+	dim = "#8a7cb0", -- dimmed text (Patagonia colour 8)
+	line_nr = "#8a7cb0",
 	grey_light = "#e6dcf7", -- completion menu, tab line
 
 	status = "#2f1552", -- status bar: Patagonia's dark background
@@ -56,6 +58,7 @@ local dawn = {
 
 -- Dusk (dark): Patagonia ---------------------------------------------------------
 local dusk = {
+	name = "dusk",
 	bg = "#2f1552", -- Patagonia background
 	fg = "#e5dff1", -- Patagonia foreground
 	ink = "#2f1552",
@@ -70,8 +73,9 @@ local dusk = {
 	pick = "#4a2a78",
 	badge = "#fdd194", -- Patagonia gold
 
-	grey = "#8c7bb5", -- comments, line numbers (Patagonia colour 8)
+	grey = "#8c7bb5", -- comments (Patagonia colour 8)
 	dim = "#7a6aa6",
+	line_nr = "#8c7bb5",
 	grey_light = "#3f2670",
 
 	status = "#1f0c38",
@@ -107,30 +111,37 @@ local dusk = {
 }
 
 -- Syntax roles: the same in both, so code is coloured alike in dawn and dusk.
-local function roles(p)
-	p.keyword = p.violet -- public, private, readonly, function, class, if, return
-	p.fn = p.purple -- function and method names
-	p.type = p.teal -- User, int, string, class names
-	p.number = p.copper
-	p.property = p.blue
-	p.constant = p.copper -- MAX, null, true
-	p.string = p.raspberry
-	p.special = p.magenta
-	p.heading = p.blue
-	p.accent = p.blue -- UI highlights: matches, prompts, headers
-	p.line_nr = p.name == "dusk" and p.grey or p.dim
-	return p
-end
-
-dawn.name = "dawn"
-dusk.name = "dusk"
+-- Each role takes its colour after `on_colors` runs, so recolouring `violet` also
+-- recolours keywords, unless `on_colors` set the role itself.
+local roles = {
+	keyword = "violet", -- public, private, readonly, function, class, if, return
+	fn = "purple", -- function and method names
+	type = "teal", -- User, int, string, class names
+	number = "copper",
+	property = "blue",
+	constant = "copper", -- MAX, null, true
+	string = "raspberry",
+	special = "magenta",
+	heading = "blue",
+	accent = "blue", -- UI highlights: matches, prompts, headers
+}
 
 local M = {}
 
---- A fresh copy of a variant's colours, with syntax roles filled in.
+--- A fresh copy of a variant's colours, changed by `on_colors`, with roles filled in.
 ---@param variant "dawn"|"dusk"
-function M.get(variant)
-	return roles(vim.deepcopy(variant == "dusk" and dusk or dawn))
+---@param on_colors? fun(colors: table)
+function M.get(variant, on_colors)
+	local p = vim.deepcopy(variant == "dusk" and dusk or dawn)
+	if on_colors then
+		on_colors(p)
+	end
+	for role, color in pairs(roles) do
+		if p[role] == nil then
+			p[role] = p[color]
+		end
+	end
+	return p
 end
 
 return M

@@ -37,21 +37,20 @@ end
 --- Colours for a variant (default: the one in use), after `on_colors`.
 ---@param variant? "dawn"|"dusk"
 function M.colors(variant)
-	local c = require("patagonia.palette").get(variant or current_variant())
-	c.transparent = M.config.transparent
-	if M.config.on_colors then
-		M.config.on_colors(c)
-	end
-	return c
+	return require("patagonia.palette").get(variant or current_variant(), M.config.on_colors)
 end
 
 --- Apply the colorscheme.
 ---@param variant? "dawn"|"dusk" fixed variant; nil follows 'background'
 function M.load(variant)
+	-- Reload palette and highlights so edits to them show up without restarting Neovim.
+	package.loaded["patagonia.palette"] = nil
+	package.loaded["patagonia.highlights"] = nil
+
 	local name = variant and ("patagonia-" .. variant) or "patagonia"
-	-- Checked before `highlight clear`, which also clears g:colors_name.
 	local reloading = vim.g.colors_name == name
 
+	-- Also clears g:colors_name, so setting 'background' below doesn't reload us mid-load.
 	vim.cmd("highlight clear")
 	if vim.fn.exists("syntax_on") == 1 then
 		vim.cmd("syntax reset")
@@ -61,7 +60,6 @@ function M.load(variant)
 	-- later, Neovim reloads the current colorscheme; setting 'background' back during
 	-- that reload makes Neovim unload the colorscheme, so a reload keeps the variant's
 	-- colours and leaves 'background' alone.
-	vim.g.colors_name = nil -- so setting 'background' here doesn't trigger a reload mid-load
 	if variant and not reloading then
 		local bg = variant == "dusk" and "dark" or "light"
 		if vim.o.background ~= bg then
@@ -71,8 +69,7 @@ function M.load(variant)
 	vim.g.colors_name = name
 
 	local c = M.colors(variant)
-	local highlights = require("patagonia.highlights")
-	local groups = highlights.highlights(c)
+	local groups = require("patagonia.highlights")(c, M.config)
 	if M.config.on_highlights then
 		M.config.on_highlights(groups, c)
 	end
@@ -80,7 +77,9 @@ function M.load(variant)
 		vim.api.nvim_set_hl(0, group, spec)
 	end
 	if M.config.terminal_colors then
-		highlights.terminal(c)
+		for i, color in ipairs(c.terminal) do
+			vim.g["terminal_color_" .. (i - 1)] = color
+		end
 	end
 end
 

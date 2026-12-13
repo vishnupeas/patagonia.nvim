@@ -2,7 +2,7 @@
 
 # patagonia.nvim
 
-[![Neovim 0.9+](https://img.shields.io/badge/Neovim-0.9%2B-ab98f5?style=for-the-badge&logo=neovim&logoColor=e5dff1&labelColor=2f1552)](https://neovim.io)
+[![Neovim 0.10+](https://img.shields.io/badge/Neovim-0.10%2B-ab98f5?style=for-the-badge&logo=neovim&logoColor=e5dff1&labelColor=2f1552)](https://neovim.io)
 [![Lua](https://img.shields.io/badge/Made_with-Lua-78ddf7?style=for-the-badge&logo=lua&logoColor=e5dff1&labelColor=2f1552)](lua/patagonia)
 [![MIT License](https://img.shields.io/badge/License-MIT-fdd194?style=for-the-badge&labelColor=2f1552)](LICENSE)
 
@@ -27,8 +27,8 @@ A purple Neovim colorscheme with gold accents, in a light and a dark variant.
 - Optional transparent background
 - Overridable colours and highlights
 
-Requires Neovim 0.9 or newer with `termguicolors` (on by default in 0.10+ when your
-terminal supports it).
+Requires Neovim 0.10 or newer with `termguicolors` (on by default when your terminal
+supports it). Run `:checkhealth patagonia` to check both.
 
 ## Install
 
@@ -110,8 +110,9 @@ require("patagonia").setup({
 Some colour names you can use in `on_colors` and `on_highlights`: `bg`, `fg`, `gutter`,
 `cursorline`, `selection`, `grey` (comments), `violet`, `purple`, `teal`, `blue`,
 `raspberry`, `magenta`, `copper`, `gold`, `error`. The syntax roles `keyword`, `fn`,
-`type`, `string`, `constant`, `number`, `property` and `special` point at these. Set a
-role to recolour that kind of code, for example `colors.keyword = colors.magenta`. See
+`type`, `string`, `constant`, `number`, `property` and `special` follow these, so
+recolouring `violet` also recolours keywords. Set a role to recolour just that kind of
+code, for example `colors.keyword = colors.magenta`. See
 [`lua/patagonia/palette.lua`](lua/patagonia/palette.lua) for all of them.
 
 ## Extras
